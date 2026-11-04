@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS License Switch - Instrucciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Paleta corporativa ATS Global (www.ats-global.com) */
+  :root {
+    --ats-navy: #002c77;
+    --ats-navy-dark: #001f56;
+    --ats-blue: #558ed5;
+    --ats-link: #1082ec;
+    --ats-green: #a0ce4e;
+    --ats-amber: #ffb200;
+    --ats-text: #444444;
+    --ats-heading: #333333;
+    --ats-muted: #747474;
+    --ats-bg: #f6f6f6;
+    --ats-border: #e0dede;
+    --ats-code: #363839;
+    --ok: #4c8a1c;
+    --bad: #cf2e2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ats-bg);
+    color: var(--ats-text);
+    font: 16px/1.65 Roboto, Arial, Helvetica, sans-serif;
+  }
+  a { color: var(--ats-link); }
+
+  /* --- Cabecera (como la web: barra blanca + franja azul) --- */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--ats-border);
+  }
+  .topbar .inner, .hero .inner, .page, .site-footer .inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .topbar .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 50px; width: auto; }
+  .topbar .tag { color: var(--ats-navy); font-size: 15px; }
+
+  .hero {
+    background: linear-gradient(115deg, var(--ats-navy) 0%, var(--ats-navy) 58%, #0b3a8c 58%, #0d4299 100%);
+    color: #fff;
+  }
+  .hero .inner { padding-top: 44px; padding-bottom: 44px; }
+  .hero h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 900;
+  }
+  .hero h1 span { font-weight: 300; }
+  .hero p { margin: 12px 0 0; font-size: 17px; font-weight: 300; max-width: 640px; }
+  .hero .bar { width: 64px; height: 4px; background: var(--ats-green); margin-top: 20px; }
+
+  /* --- Contenido --- */
+  .page {
+    background: #fff;
+    margin-top: -1px;
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+  h2 {
+    margin: 44px 0 14px;
+    color: var(--ats-navy);
+    font-size: 26px;
+    font-weight: 400;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--ats-green);
+    margin-top: 8px;
+  }
+  h3 { margin: 26px 0 8px; color: var(--ats-heading); font-size: 18px; font-weight: 500; }
+  p, li { margin: 6px 0; }
+  strong { color: var(--ats-heading); font-weight: 500; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px;
+    font-size: 15px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--ats-border);
+  }
+  th { background: var(--ats-navy); color: #fff; font-weight: 500; }
+  tr:nth-child(even) td { background: #f9f9f9; }
+
+  code {
+    background: #f1f3f6;
+    color: var(--ats-navy);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font: 14px Consolas, "Courier New", monospace;
+  }
+  pre {
+    background: var(--ats-code);
+    color: #f4f4f4;
+    padding: 14px 16px;
+    border-left: 4px solid var(--ats-green);
+    overflow-x: auto;
+    font: 13.5px/1.55 Consolas, "Courier New", monospace;
+  }
+  .note {
+    background: #eef3fb;
+    border-left: 4px solid var(--ats-blue);
+    padding: 12px 16px;
+    margin: 14px 0;
+  }
+  .key {
+    display: inline-block;
+    min-width: 28px;
+    padding: 0 7px;
+    border: 1px solid var(--ats-navy);
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ats-navy);
+    font: 500 14px Roboto, Arial, sans-serif;
+    text-align: center;
+  }
+  .ok { color: var(--ok); font-weight: 500; }
+  .bad { color: var(--bad); font-weight: 500; }
+
+  nav.toc {
+    background: var(--ats-bg);
+    border-top: 3px solid var(--ats-navy);
+    padding: 16px 24px;
+  }
+  nav.toc .title { color: var(--ats-navy); font-weight: 500; text-transform: uppercase; font-size: 14px; letter-spacing: .5px; }
+  nav.toc ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--ats-text); text-decoration: none; }
+  nav.toc a:hover { color: var(--ats-link); }
+
+  /* --- Pie --- */
+  .site-footer { background: var(--ats-navy); color: #c9d6ee; font-size: 14px; }
+  .site-footer .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .site-footer strong { color: #fff; }
+  .site-footer a { color: #fff; }
+
+  @media (max-width: 700px) {
+    .topbar .inner, .hero .inner, .page, .site-footer .inner { padding-left: 16px; padding-right: 16px; }
+    .topbar .tag { display: none; }
+    .hero h1 { font-size: 30px; }
+    nav.toc ol { columns: 1; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { background: #fff; }
+    .hero, th, .site-footer, pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { break-after: avoid; }
+    table, pre { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <span class="brand">
+      <!-- Logo oficial ATS Global incrustado (funciona sin internet) -->
+      <img alt="ATS Global" src="data:image/png;base64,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">
+    </span>
+    <span class="tag">ATS Global Spain</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="inner">
+    <h1>ATS <span>License Switch</span></h1>
+    <p>para Siemens Designcenter NX y Simcenter 3D. Cambia el servidor de licencias entre la nube y un servidor local.</p>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<main class="page">
+
+<p><strong>ATS License Switch</strong> es una utilidad de ATS Global para cambiar el servidor de licencias de <strong>Designcenter NX</strong> y <strong>Simcenter 3D</strong> entre la <strong>nube (Cloud)</strong> y un <strong>servidor local</strong>, sin editar el registro a mano.</p>
+
+<p>Se puede usar de dos formas:</p>
+<ul>
+  <li><strong>Con permisos de Administrador</strong>: como siempre, con clic derecho &gt; <em>Ejecutar como administrador</em>.</li>
+  <li><strong>Sin permisos de Administrador</strong>: IT instala una sola vez el <em>servicio de licencias</em> desde el propio menú y, a partir de ahí, cualquier usuario puede cambiar la licencia sin pedir ayuda.</li>
+</ul>
+
+<nav class="toc">
+  <div class="title">Contenido</div>
+  <ol>
+    <li><a href="#archivos">Contenido de la carpeta</a></li>
+    <li><a href="#instalacion">Instalación por IT</a></li>
+    <li><a href="#uso">Uso diario (usuario)</a></li>
+    <li><a href="#servidor">Servidor local</a></li>
+    <li><a href="#cambios">Qué se modifica</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+    <li><a href="#problemas">Solución de problemas</a></li>
+  </ol>
+</nav>
+
+<h2 id="archivos">1. Contenido de la carpeta</h2>
+<table>
+  <tr><th>Archivo</th><th>Descripción</th></tr>
+  <tr><td><code>ATS-License-Switch.bat</code></td><td>Lanzador. Es el archivo que se abre con doble clic.</td></tr>
+  <tr><td><code>ATS-License-Switch.ps1</code></td><td>Todo lo demás: menú, cambio de licencias e instalación del servicio.</td></tr>
+  <tr><td><code>Instrucciones.html</code></td><td>Estas instrucciones.</td></tr>
+</table>
+<div class="note">Los archivos <code>.bat</code> y <code>.ps1</code> deben estar en la <strong>misma carpeta</strong>.</div>
+
+<h2 id="instalacion">2. Instalación por IT (una sola vez por equipo)</h2>
+<p>Solo hace falta si el usuario <strong>no</strong> tiene permisos de Administrador.</p>
+<ol>
+  <li>Copie la carpeta al equipo del usuario (por ejemplo, al Escritorio).</li>
+  <li>Haga <strong>clic derecho</strong> en <code>ATS-License-Switch.bat</code> y elija <strong>Ejecutar como administrador</strong>.</li>
+  <li>En el menú principal elija <span class="key">I</span> <strong>Instalar / Actualizar servicio</strong>.</li>
+  <li>Compruebe que aparecen estos mensajes:
+<pre>[ OK ] Script instalado en C:\Program Files\ATS\LicenseSwitch\ATS-License-Switch.ps1
+[ OK ] Claves de registro creadas en HKLM:\SOFTWARE\ATS\LicenseSwitch
+[ OK ] Tarea programada 'ATS-License-Switch' registrada (SYSTEM).</pre>
+  </li>
+</ol>
+<p>Listo. El menú mostrará <code>SERVICIO PARA USUARIOS SIN PERMISOS (IT): INSTALADO</code>. <strong>No se pide ni se guarda ninguna contraseña.</strong></p>
+<div class="note">Las opciones <span class="key">I</span> y <span class="key">U</span> solo aparecen cuando se abre como Administrador.</div>
+
+<h3>Qué instala</h3>
+<ul>
+  <li><strong>Una copia del script</strong> en <code>C:\Program Files\ATS\LicenseSwitch\</code>. Los usuarios pueden leerla, pero no modificarla.</li>
+  <li><strong>Tarea programada</strong> <code>ATS-License-Switch</code>. Ejecuta esa copia como <code>SYSTEM</code> (modo <code>-Service</code>), y los usuarios solo pueden lanzarla, no modificarla.</li>
+  <li><strong>Claves de registro</strong> en <code>HKLM\SOFTWARE\ATS\LicenseSwitch</code>:
+    <ul>
+      <li><code>Request</code>: los usuarios dejan aquí la petición (solo pueden escribir valores).</li>
+      <li><code>Result</code>: la tarea deja aquí el resultado (solo lectura para los usuarios).</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>Actualizar</h3>
+<p>Si se modifica <code>ATS-License-Switch.ps1</code>, abra el <code>.bat</code> como Administrador y vuelva a elegir <span class="key">I</span> para copiar la versión nueva.</p>
+
+<h3>Desinstalar</h3>
+<p>Abra el <code>.bat</code> como Administrador y elija <span class="key">U</span> <strong>Desinstalar servicio</strong>.</p>
+
+<h2 id="uso">3. Uso diario (usuario)</h2>
+<ol>
+  <li>Haga <strong>doble clic</strong> en <code>ATS-License-Switch.bat</code>.
+    <ul>
+      <li>Si IT instaló el servicio, verá <code>Modo de Ejecucion: Servicio de licencias (usuario estandar)</code>.</li>
+      <li>Si lo abre como Administrador, verá <code>Modo de Ejecucion: Administrador</code>.</li>
+    </ul>
+  </li>
+  <li>Elija el producto: <span class="key">1</span> Designcenter NX &nbsp;o&nbsp; <span class="key">2</span> Simcenter 3D.</li>
+  <li>Elija la acción.</li>
+</ol>
+
+<h3>Menú Designcenter NX</h3>
+<table>
+  <tr><th>Opción</th><th>Acción</th></tr>
+  <tr><td><span class="key">1</span></td><td>Cambiar a <strong>NUBE (Cloud)</strong>. Las versiones <strong>&le; 2312</strong> se mantienen en LOCAL (protegidas).</td></tr>
+  <tr><td><span class="key">2</span></td><td>Cambiar a <strong>LOCAL</strong> (servidor guardado).</td></tr>
+  <tr><td><span class="key">3</span></td><td>Modificar el servidor local guardado.</td></tr>
+  <tr><td><span class="key">4</span></td><td>Recargar / re-escanear.</td></tr>
+  <tr><td><span class="key">9</span></td><td>Volver al menú principal.</td></tr>
+  <tr><td><span class="key">Q</span></td><td>Salir.</td></tr>
+</table>
+
+<h3>Menú Simcenter 3D</h3>
+<table>
+  <tr><th>Opción</th><th>Acción</th></tr>
+  <tr><td><span class="key">1</span></td><td>Cambiar a <strong>LOCAL</strong> (servidor guardado).</td></tr>
+  <tr><td><span class="key">2</span></td><td>Modificar el servidor local guardado.</td></tr>
+  <tr><td><span class="key">3</span></td><td>Recargar / re-escanear.</td></tr>
+  <tr><td><span class="key">9</span></td><td>Volver al menú principal.</td></tr>
+  <tr><td><span class="key">Q</span></td><td>Salir.</td></tr>
+</table>
+<div class="note">Después de un cambio, <strong>cierre y vuelva a abrir NX / Simcenter</strong> para que tome la nueva licencia.</div>
+
+<h2 id="servidor">4. Servidor local</h2>
+<p>La primera vez que se usa, el script intenta detectar el servidor local a partir de la variable <code>SPLM_LICENSE_SERVER</code>. Si no lo encuentra, lo pide <strong>una sola vez</strong> y lo usa para <strong>Designcenter NX y Simcenter 3D</strong>. Si se deja vacío, se usa <code>28000@localhost</code>.</p>
+<p>Si algún día cada producto necesita un servidor distinto, se puede cambiar por separado con la opción <em>Modificar Servidor Local</em> del menú de cada producto.</p>
+<p>Si se introduce un valor con formato incorrecto, el script lo indica y lo vuelve a pedir.</p>
+
+<p>Formato admitido:</p>
+<table>
+  <tr><th>Ejemplo</th><th>Válido</th></tr>
+  <tr><td><code>29000@10.34.16.25</code></td><td class="ok">Sí</td></tr>
+  <tr><td><code>28000@servidor.empresa.local</code></td><td class="ok">Sí</td></tr>
+  <tr><td><code>@servidor</code> (puerto por defecto)</td><td class="ok">Sí</td></tr>
+  <tr><td><code>28000@srv1;28000@srv2</code> (varios servidores)</td><td class="ok">Sí</td></tr>
+  <tr><td><code>28000@</code> &nbsp;/&nbsp; <code>servidor</code> &nbsp;/&nbsp; texto con espacios</td><td class="bad">No</td></tr>
+</table>
+<p>El valor se guarda en <code>config_nx.json</code> y <code>config_simcenter.json</code>, que se crean junto al script.</p>
+
+<h2 id="cambios">5. Qué se modifica</h2>
+<table>
+  <tr><th>Elemento</th><th>Ubicación</th><th>Quién lo cambia</th></tr>
+  <tr><td>Variable de entorno <code>SPLM_LICENSE_SERVER</code></td><td>Sistema (máquina)</td><td>Administrador o servicio</td></tr>
+  <tr><td><code>LICENSESERVER</code> de NX / Designcenter</td><td><code>HKLM\SOFTWARE\Siemens\...</code> y <code>WOW6432Node</code></td><td>Administrador o servicio</td></tr>
+  <tr><td><code>LICENSESERVER</code> de Simcenter 3D</td><td><code>HKLM\SOFTWARE\Siemens\...</code> y <code>WOW6432Node</code></td><td>Administrador o servicio</td></tr>
+  <tr><td><code>NX_SERVER</code> (Common Licensing)</td><td><code>HKCU\Software\Siemens_PLM_Software\Common_Licensing</code></td><td>Usuario actual</td></tr>
+</table>
+
+<h2 id="seguridad">6. Seguridad</h2>
+<ul>
+  <li><strong>No se almacena ninguna contraseña.</strong> La tarea se ejecuta como <code>SYSTEM</code>, así que no hace falta guardar credenciales de Administrador.</li>
+  <li>El servicio <strong>solo acepta</strong> <code>cloud</code> (NX) o un servidor con formato <code>puerto@host</code>. Cualquier otro valor se rechaza sin tocar nada.</li>
+  <li>Los usuarios <strong>no pueden modificar</strong> ni la copia instalada del script ni la tarea; solo pueden lanzarla.</li>
+</ul>
+
+<h2 id="problemas">7. Solución de problemas</h2>
+<table>
+  <tr><th>Mensaje</th><th>Causa / solución</th></tr>
+  <tr><td><code>E R R O R &nbsp; D E &nbsp; P E R M I S O S</code> al abrir el <code>.bat</code></td><td>No es Administrador y el servicio no está instalado. Pida a IT que lo instale (opción <span class="key">I</span>).</td></tr>
+  <tr><td><code>No se pudo contactar con el servicio de licencias</code></td><td>La tarea <code>ATS-License-Switch</code> no existe o no tiene permisos. Reinstale con la opción <span class="key">I</span>.</td></tr>
+  <tr><td><code>El servicio de licencias no respondio a tiempo (30 s)</code></td><td>El cambio podría aplicarse en unos segundos: use <em>Recargar</em> para comprobarlo. Si no, revise en el <em>Programador de tareas</em> el historial de <code>ATS-License-Switch</code>.</td></tr>
+  <tr><td><code>[ OMITIDO ] Common Licensing (HKCU) no se modifica...</code></td><td>Es intencionado: como el cambio principal falló, no se toca Common Licensing para no dejar una configuración mitad nube / mitad local. Resuelva el error que aparece encima y repita el cambio.</td></tr>
+  <tr><td><code>No se pudo guardar config_nx.json</code></td><td>La carpeta no tiene permiso de escritura (por ejemplo, dentro de <code>Program Files</code>). Copie la carpeta a una ubicación con permisos, como el Escritorio.</td></tr>
+  <tr><td><code>Peticion no valida (...)</code></td><td>El servidor local tiene un formato incorrecto. Use la opción <em>Modificar Servidor Local</em> (ver sección 4).</td></tr>
+  <tr><td>NX sigue usando la licencia anterior</td><td>Cierre y vuelva a abrir NX. Si persiste, cierre sesión de Windows y vuelva a entrar.</td></tr>
+</table>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span><strong>ATS Global Spain</strong> &middot; ATS License Switch</span>
+    <span>Developer: Oskar Blazquez &middot; <a href="mailto:Oskar.Blazquez@ats-global.com">Oskar.Blazquez@ats-global.com</a></span>
+    <span>Soporte: <a href="mailto:Soporte@ats-global.com">Soporte@ats-global.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

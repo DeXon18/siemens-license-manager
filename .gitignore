@@ -1,0 +1,6 @@
+# Configuracion local de cada equipo (se genera en la primera ejecucion)
+config_nx.json
+config_simcenter.json
+
+# Copias de seguridad
+*.zip

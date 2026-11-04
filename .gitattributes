@@ -1,0 +1,5 @@
+# Guardar .bat y .ps1 tal cual (CRLF), sin conversion de fin de linea.
+# Un .bat con LF puede fallar en las etiquetas (goto :PRIV_OK), tambien al
+# descargarlo como ZIP desde GitHub.
+*.bat -text
+*.ps1 -text
